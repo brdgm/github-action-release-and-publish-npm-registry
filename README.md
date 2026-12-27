@@ -12,6 +12,9 @@ The calling repository must have a `package-lock.json`, git-flow-compatible
 npm trusted publishing for the calling repository and its `release.yml`
 workflow, allowing `npm publish`.
 
+Dependency installation uses `npm ci --ignore-scripts`. This does not disable
+lifecycle scripts invoked by `npm publish` itself.
+
 ```yaml
 name: Release and Publish
 
@@ -30,7 +33,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm test
 
   release-and-publish:
