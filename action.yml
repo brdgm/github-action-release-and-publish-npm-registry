@@ -40,7 +40,7 @@ runs:
     - run: git flow release finish ${{ steps.package_json.outputs.version }} --push --message "Release"
       shell: bash
 
-    - run: npm ci
+    - run: npm ci --ignore-scripts
       shell: bash
     - run: npm publish --provenance --access public
       shell: bash
